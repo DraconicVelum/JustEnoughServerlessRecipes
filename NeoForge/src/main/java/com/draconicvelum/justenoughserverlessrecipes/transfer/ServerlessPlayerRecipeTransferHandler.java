@@ -79,6 +79,9 @@ public class ServerlessPlayerRecipeTransferHandler implements IRecipeTransferHan
         }
 
         List<IRecipeSlotView> slotViews = recipeSlotsView.getSlotViews(RecipeIngredientRole.INPUT);
+        if (slotViews.stream().allMatch(IRecipeSlotView::isEmpty)) {
+            return handlerHelper.createInternalError();
+        }
         if (!validateIngredientsOutsidePlayerGridAreEmpty(slotViews)) {
             return handlerHelper.createUserErrorWithTooltip(
                     Component.translatable("jei.tooltip.error.recipe.transfer.too.large.player.inventory")
@@ -101,6 +104,7 @@ public class ServerlessPlayerRecipeTransferHandler implements IRecipeTransferHan
 
     private static List<IRecipeSlotView> filterSlots(List<IRecipeSlotView> slotViews) {
         return PLAYER_INV_INDEXES.intStream()
+                .filter(index -> index < slotViews.size())
                 .mapToObj(slotViews::get)
                 .toList();
     }
