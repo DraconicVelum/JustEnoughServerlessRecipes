@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-<b><span style="color:#8000ff;">Just Enough Serverless Recipes</span></b> - 26.3 - restores JEI recipe transfer button on vanilla or lightly modded servers
+<b><span style="color:#8000ff;">Just Enough Serverless Recipes</span></b> - 26.3 and 26.4 - restores JEI recipe transfer button on vanilla or lightly modded servers
 that do <b>not</b> have JEI installed server-side.
 <br>
 <b><span style="color:#8000ff;">Just Enough Serverless Recipes</span></b> - from 1.21 to 26.2 - restores JEI recipes and recipe transfer on vanilla or lightly modded servers
@@ -31,6 +31,7 @@ that do <b>not</b> have JEI installed server-side.
 - Recipe transfer keeps the JEI button and uses vanilla container clicks.
 - From v0.1.1.0, compatible trade recipes can fill the payments of an offer available in the open merchant menu. Click for one trade or Shift-click for the maximum complete trades.
 - Optional fallbacks for JEI Trades, Just Enough Breeding and Just Enough Resources read locally installed data, without requiring a singleplayer cache.
+- On 26.4, the Just Enough Breeding and Just Enough Resources fallbacks are disabled by default and not yet verified, because neither addon has a 26.4 version. They can be enabled in the config.
 
 This keeps JEI usable without it being required on the server.
 
