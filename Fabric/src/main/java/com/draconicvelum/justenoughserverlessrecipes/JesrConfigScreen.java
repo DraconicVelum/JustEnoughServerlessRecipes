@@ -22,8 +22,7 @@ final class JesrConfigScreen extends Screen {
     JesrConfigScreen(Screen parent) {
         super(Component.translatable("jesr.config.title"));
         this.parent = parent;
-        var settings = JesrConfig.load();
-        this.values = new boolean[]{settings.tradeTransfer(), settings.tradesFallback(), settings.breedingFallback(), settings.resourcesFallback()};
+        this.values = JesrConfig.load().values();
     }
 
     @Override
@@ -31,7 +30,7 @@ final class JesrConfigScreen extends Screen {
         int controlWidth = Math.min(330, width - 30);
         int left = (width - controlWidth) / 2;
         int top = Math.max(36, (height - 170) / 2);
-        addRenderableOnly(new StringWidget(left, top - 24, controlWidth, 20, title, font));
+        addRenderableWidget(new StringWidget(left, top - 24, controlWidth, 20, title, font));
         for (int i = 0; i < OPTIONS.size(); i++) {
             int index = i;
             String key = "jesr.config." + OPTIONS.get(i);
@@ -42,11 +41,11 @@ final class JesrConfigScreen extends Screen {
         }
         Component note = Component.translatable(saveFailed ? "jesr.config.save_failed" : "jesr.config.restart");
         if (saveFailed) note = note.copy().withStyle(ChatFormatting.RED);
-        addRenderableOnly(new MultiLineTextWidget(left, top + 105, note, font).setMaxWidth(controlWidth));
+        addRenderableWidget(new MultiLineTextWidget(left, top + 105, note, font).setMaxWidth(controlWidth));
         int buttonWidth = (controlWidth - 10) / 3;
         int bottom = Math.max(top + 140, height - 30);
         addRenderableWidget(Button.builder(Component.translatable("jesr.config.defaults"), button -> {
-            java.util.Arrays.fill(values, true);
+            System.arraycopy(JesrConfig.defaults().values(), 0, values, 0, values.length);
             rebuildWidgets();
         }).bounds(left, bottom, buttonWidth, 20).build());
         addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, button -> onClose())
