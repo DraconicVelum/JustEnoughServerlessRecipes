@@ -27,7 +27,10 @@
     ]
   },
   "suggests": {
-    "modmenu": "*"
+    "modmenu": "*",
+    "jeitrades": "*",
+    "justenoughbreeding": "*",
+    "jeresources": "*"
   },
   "depends": {
     "fabricloader": "${loader_version_range}",
