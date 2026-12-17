@@ -29,3 +29,23 @@ type="required"
 versionRange="${jei_version_range}"
 ordering="NONE"
 side="CLIENT"
+
+# Optional addons, detected at runtime. No versionRange on purpose: any version may load.
+
+[[dependencies.justenoughserverlessrecipes]]
+modId="jeitrades"
+type="optional"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.justenoughserverlessrecipes]]
+modId="justenoughbreeding"
+type="optional"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.justenoughserverlessrecipes]]
+modId="jeresources"
+type="optional"
+ordering="NONE"
+side="CLIENT"
